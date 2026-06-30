@@ -322,7 +322,7 @@ const Section = ({ number, label, children, accentIcon, ...rest }) => (
         </span>
       </div>
     </header>
-    <div className="md:col-span-8 font-sans text-base md:text-lg leading-relaxed text-[#C5C5CC] max-w-2xl">
+    <div className="md:col-span-8 font-sans text-base md:text-lg leading-relaxed text-[#C5C5CC] max-w-2xl text-justify hyphens-auto">
       {children}
     </div>
   </section>
