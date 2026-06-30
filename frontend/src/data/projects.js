@@ -1,0 +1,195 @@
+// Central source of truth for portfolio projects.
+// Each project drives both the Work grid card and the dedicated detail page.
+
+export const PROJECTS = [
+  {
+    id: 1,
+    slug: "healthcare-kpi-analytics",
+    title: "Healthcare KPI Analytics",
+    category: "Dashboards",
+    image:
+      "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=1600&auto=format&fit=crop",
+    tag: "Tableau · PostgreSQL",
+    description:
+      "An interactive dashboard tracking core hospital quality and outcome metrics — 30-day Mortality, Readmissions and HAC — built on public CMS Hospital Compare data.",
+    overview:
+      "An interactive dashboard tracking core hospital quality and outcome metrics — 30-day Mortality, Readmissions, and Hospital-Acquired Conditions (HAC) — built on public CMS Hospital Compare data, giving a single view to compare hospital performance across states.",
+    problem:
+      "CMS publishes rich hospital-level quality data, but it ships as a dozen disjoint flat files with inconsistent grain and naming. There was no single, navigable view to compare hospitals on the outcomes that actually matter to patients and payers.",
+    approach: [
+      "Pulled the public CMS Hospital Compare files and staged them in PostgreSQL with a thin raw layer that preserved provenance.",
+      "Designed a star-shaped model with a hospital dimension and one fact per measure family (mortality, readmission, HAC).",
+      "Wrote reusable SQL views to harmonise measure IDs, denominators and reporting periods so downstream Tableau worksheets stayed simple.",
+      "Built a Tableau workbook with a state-level overview, hospital-level drill-down, and peer benchmarking against state and national averages.",
+    ],
+    debugging:
+      "A handful of hospitals appeared as outliers with implausibly high readmission rates. The trail led back to denominators being treated as integers when CMS suppresses small-sample counts with a sentinel value — once those rows were filtered explicitly, the rates snapped back into the expected range.",
+    designDecisions: [
+      "Anchored the dashboard on three outcome metrics instead of trying to surface every CMS measure — clarity over completeness.",
+      "Used state-level navigation as the entry point because that's how regional comparisons are usually framed in practice.",
+      "Kept peer benchmarking inline next to each hospital number so context is never one click away.",
+    ],
+    tools: ["Tableau", "PostgreSQL", "SQL"],
+    skills: ["Healthcare Analytics", "Data Modeling", "BI / Dashboards"],
+  },
+  {
+    id: 2,
+    slug: "legacy-to-modern-migration",
+    title: "Legacy-to-Modern Platform Migration",
+    category: "Dashboards",
+    image:
+      "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1600&auto=format&fit=crop",
+    tag: "Power BI · Snowflake",
+    description:
+      "Case study migrating a legacy BI reporting setup to Power BI, including the shift from an on-premises source to a cloud data warehouse.",
+    overview:
+      "A case study documenting the migration of a legacy BI reporting setup (Tableau/SSRS-style reports) to Power BI, including the underlying shift from an on-premises data source to a cloud data warehouse.",
+    problem:
+      "The legacy stack worked but didn't scale: refreshes were brittle, governance was tribal, and stakeholders waited days for changes. Reports lived in three tools, the on-prem source was creaking, and there was no shared semantic layer.",
+    approach: [
+      "Inventoried every active report, scored it by usage and business value, and retired the long tail before touching anything new.",
+      "Set up Snowflake as the warehouse and modelled the highest-value subject areas first with conformed dimensions.",
+      "Rebuilt the surviving reports in Power BI on top of the Snowflake model, locking definitions inside a single semantic layer.",
+      "Ran old and new side-by-side for two reporting cycles before flipping access, then sunsetted the legacy reports.",
+    ],
+    debugging:
+      "Row counts matched at the table level but two KPIs were quietly off by ~3% in the new reports. It turned out the legacy SQL silently filtered cancelled records via a join condition rather than a WHERE clause — rebuilt the model to make that filter explicit and added a reconciliation view for ongoing trust.",
+    designDecisions: [
+      "Refused a 1:1 like-for-like rebuild — used the migration as a forcing function to delete reports nobody actually opened.",
+      "Treated the semantic layer as the product; reports became thin views on top of governed measures.",
+      "Documented every measure definition in-tool, so the next analyst doesn't have to ask 'why this number'.",
+    ],
+    tools: ["Power BI", "Tableau", "Snowflake", "SQL"],
+    skills: [
+      "Data Migration",
+      "Semantic Modeling",
+      "Stakeholder Management",
+    ],
+  },
+  {
+    id: 3,
+    slug: "sql-data-modeling",
+    title: "SQL Data Modeling Project",
+    category: "SQL",
+    image:
+      "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1600&auto=format&fit=crop",
+    tag: "PostgreSQL · SQL",
+    description:
+      "From-scratch modeling project that turns raw unstructured source data into clean, reusable SQL views ready for reporting and analysis.",
+    overview:
+      "A from-scratch data modeling project demonstrating the process of taking raw, unstructured source data and building clean, reusable SQL views suitable for reporting and analysis.",
+    problem:
+      "Raw source dumps arrived denormalised, inconsistently typed, and full of implicit business rules buried in column names. Anyone writing analysis on top had to re-derive the same joins and filters every time.",
+    approach: [
+      "Profiled every raw table — nulls, cardinality, distributions — before writing any DDL.",
+      "Designed a layered SQL architecture: raw → staging → marts, with strict naming conventions at each layer.",
+      "Built dimension and fact views in the mart layer with grain explicitly stated in the view comment.",
+      "Added a small suite of data-quality SQL checks that any analyst can run before trusting a number.",
+    ],
+    debugging:
+      "An aggregate row count refused to match the source after the first staging pass. After an hour of suspecting the SQL, the culprit turned out to be Unicode whitespace in one of the join keys — added a trim/normalise step in staging and a regression test so it never happens again.",
+    designDecisions: [
+      "Kept the raw layer untouched and append-only — debugging upstream issues should never require a re-import.",
+      "Used views, not materialised tables, until performance demanded otherwise — easier to evolve.",
+      "Documented grain and intended use on every mart view so consumers stop guessing.",
+    ],
+    tools: ["PostgreSQL", "SQL"],
+    skills: ["Database Design", "Data Modeling", "Data Quality"],
+  },
+  {
+    id: 4,
+    slug: "process-automation-tool",
+    title: "Process Automation Tool",
+    category: "Automation",
+    image:
+      "https://images.unsplash.com/photo-1581090700227-1e37b190418e?q=80&w=1600&auto=format&fit=crop",
+    tag: "Power Automate · Forms",
+    description:
+      "Lightweight workflow tool replacing a manual intake/tracking process with a structured form, automated routing and a connected dashboard.",
+    overview:
+      "A lightweight workflow automation tool replacing a manual intake/tracking process with a structured form, automated routing, and a connected dashboard for visibility.",
+    problem:
+      "Requests were arriving over email and chat, getting lost, and the team had no way to see where anything stood. Status updates depended on whoever happened to remember.",
+    approach: [
+      "Mapped the existing manual flow with the team to find the actual hand-offs (not the imagined ones).",
+      "Replaced the inbox-as-queue with a structured form that captured the minimum fields needed to route correctly.",
+      "Wired Power Automate flows to route, notify, and timestamp each step into a shared store.",
+      "Surfaced the live queue in a Power BI dashboard so anyone can see status, age, and bottlenecks at a glance.",
+    ],
+    debugging:
+      "A subset of requests stalled silently — the flow looked successful but the dashboard didn't update. The flow was completing before a downstream connector finished writing, and the next read raced ahead of it. Added an explicit wait + retry, and a small audit log so future hiccups surface immediately.",
+    designDecisions: [
+      "Shipped the smallest possible form first — adding fields is easy, removing them is political.",
+      "Made status visible to requesters, not just operators — kills 80% of the 'any update?' messages.",
+      "Built the dashboard on the same store the flow writes to, so there's exactly one source of truth.",
+    ],
+    tools: ["Power Automate", "Microsoft Forms", "Power BI"],
+    skills: ["Workflow Automation", "Process Design", "Stakeholder Mapping"],
+  },
+  {
+    id: 5,
+    slug: "forecast-os",
+    title: "Forecast OS",
+    category: "Machine Learning",
+    image:
+      "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1600&auto=format&fit=crop",
+    tag: "Prophet · LightGBM",
+    description:
+      "Time-series forecasting pipeline blending Prophet and LightGBM for weekly operational planning.",
+    overview:
+      "A time-series forecasting pipeline blending Prophet and LightGBM that feeds weekly operational planning across multiple SKUs.",
+    problem:
+      "Weekly planning was driven by gut-feel rolling averages — they over-reacted to noise and under-reacted to genuine trend changes, costing the team in both stockouts and excess inventory.",
+    approach: [
+      "Established a backtesting harness with rolling-origin evaluation so every model change is comparable.",
+      "Used Prophet for the trend/seasonality decomposition and LightGBM for residual learning with exogenous features.",
+      "Productionised the pipeline as a weekly job with stored forecasts and a confidence band per SKU.",
+    ],
+    debugging: null,
+    designDecisions: [
+      "Kept Prophet for interpretability and LightGBM for accuracy — pair beats either alone.",
+      "Shipped a confidence band, not a single number — planners trust ranges more than point estimates.",
+    ],
+    tools: ["Python", "Prophet", "LightGBM"],
+    skills: ["Forecasting", "MLOps", "Backtesting"],
+  },
+  {
+    id: 6,
+    slug: "north-star-cockpit",
+    title: "North Star Cockpit",
+    category: "Dashboards",
+    image:
+      "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=1600&auto=format&fit=crop",
+    tag: "Looker",
+    description:
+      "Single-pane KPI cockpit for the C-suite — north star metric, leading indicators and alerting.",
+    overview:
+      "A single-pane KPI cockpit for the C-suite that focuses on the north star metric, its leading indicators, and threshold-based alerting.",
+    problem:
+      "Leadership had thirty dashboards and no shared definition of 'how are we doing'. Reviews started with 20 minutes of reconciling numbers before any decisions were made.",
+    approach: [
+      "Defined the north star and three leading indicators with the exec team — locked in writing.",
+      "Built a single Looker dashboard on top of a governed model so every other view derives from the same source.",
+      "Added threshold-based alerting so the team gets pinged before the next review meeting, not during.",
+    ],
+    debugging: null,
+    designDecisions: [
+      "One screen, one scroll — anything that didn't fit got cut on purpose.",
+      "Alerts go to humans, not to dashboards — the dashboard is the explanation, not the trigger.",
+    ],
+    tools: ["Looker", "SQL"],
+    skills: ["KPI Design", "Executive Reporting"],
+  },
+];
+
+export const CATEGORIES = [
+  "All",
+  "Dashboards",
+  "Machine Learning",
+  "SQL",
+  "Reports",
+  "Automation",
+];
+
+export const getProjectBySlug = (slug) =>
+  PROJECTS.find((p) => p.slug === slug);

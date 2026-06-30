@@ -1,77 +1,7 @@
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
-
-const CATEGORIES = [
-  "All",
-  "Dashboards",
-  "Machine Learning",
-  "SQL",
-  "Reports",
-  "Automation",
-];
-
-const PROJECTS = [
-  {
-    id: 1,
-    title: "Healthcare KPI Analytics",
-    description:
-      "An interactive dashboard tracking core hospital quality and outcome metrics — 30-day Mortality, Readmissions and HAC — built on public CMS Hospital Compare data, giving a single view to compare hospital performance across states.",
-    category: "Dashboards",
-    image:
-      "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=1200&auto=format&fit=crop",
-    tag: "Tableau · PostgreSQL",
-  },
-  {
-    id: 2,
-    title: "Legacy-to-Modern Platform Migration",
-    description:
-      "A case study documenting the migration of a legacy BI reporting setup (Tableau/SSRS-style reports) to Power BI, including the underlying shift from an on-premises data source to a cloud data warehouse.",
-    category: "Dashboards",
-    image:
-      "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1200&auto=format&fit=crop",
-    tag: "Power BI · Snowflake",
-  },
-  {
-    id: 3,
-    title: "SQL Data Modeling Project",
-    description:
-      "A from-scratch data modeling project demonstrating the process of taking raw, unstructured source data and building clean, reusable SQL views suitable for reporting and analysis.",
-    category: "SQL",
-    image:
-      "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop",
-    tag: "PostgreSQL · SQL",
-  },
-  {
-    id: 4,
-    title: "Process Automation Tool",
-    description:
-      "A lightweight workflow automation tool replacing a manual intake/tracking process with a structured form, automated routing, and a connected dashboard for visibility.",
-    category: "Automation",
-    image:
-      "https://images.unsplash.com/photo-1581090700227-1e37b190418e?q=80&w=1200&auto=format&fit=crop",
-    tag: "Power Automate · Forms",
-  },
-  {
-    id: 5,
-    title: "Forecast OS",
-    description:
-      "Time-series forecasting pipeline blending Prophet + LightGBM for weekly operational planning.",
-    category: "Machine Learning",
-    image:
-      "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop",
-    tag: "Prophet · LightGBM",
-  },
-  {
-    id: 6,
-    title: "North Star Cockpit",
-    description:
-      "Single-pane KPI cockpit for the C-suite — north star metric, leading indicators and alerting.",
-    category: "Dashboards",
-    image:
-      "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=1200&auto=format&fit=crop",
-    tag: "Looker",
-  },
-];
+import { PROJECTS, CATEGORIES } from "@/data/projects";
 
 export const Work = () => {
   const [active, setActive] = useState("All");
@@ -156,7 +86,11 @@ export const Work = () => {
               className="group relative flex flex-col bg-[#0A0A0C] border border-white/5 rounded-sm overflow-hidden hover:border-[#00E5FF]/40 transition-colors duration-500"
             >
               {/* Image */}
-              <div className="relative aspect-[4/3] overflow-hidden bg-[#080809]">
+              <Link
+                to={`/work/${p.slug}`}
+                aria-label={`Open ${p.title}`}
+                className="relative aspect-[4/3] overflow-hidden bg-[#080809] block"
+              >
                 <img
                   src={p.image}
                   alt={p.title}
@@ -171,7 +105,7 @@ export const Work = () => {
                 <span className="absolute top-3 left-3 font-mono text-[10px] uppercase tracking-[0.22em] text-[#00E5FF] bg-[#030303]/70 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/5">
                   {p.tag}
                 </span>
-              </div>
+              </Link>
 
               {/* Body */}
               <div className="flex flex-col gap-3 p-6">
@@ -188,14 +122,14 @@ export const Work = () => {
                   {p.description}
                 </p>
 
-                <a
-                  href="#contact"
+                <Link
+                  to={`/work/${p.slug}`}
                   data-testid={`view-project-${p.id}`}
                   className="mt-4 inline-flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-white hover:text-[#00E5FF] transition-colors duration-300 border-t border-white/5 pt-4"
                 >
                   <span>View project</span>
                   <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
+                </Link>
               </div>
             </article>
           ))}
