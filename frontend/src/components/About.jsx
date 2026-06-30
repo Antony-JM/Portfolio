@@ -5,13 +5,13 @@ const STATS = [
     testid: "stat-experience",
   },
   {
-    value: "60+",
+    value: "6+",
     label: "Projects completed",
     testid: "stat-projects",
   },
   {
-    value: "12",
-    label: "Companies worked with",
+    value: "2",
+    label: "Companies — Oracle Cerner · Next",
     testid: "stat-companies",
   },
 ];
@@ -51,9 +51,9 @@ export const About = () => {
             <div className="relative aspect-[4/5] w-full max-w-md overflow-hidden rounded-sm border border-white/10">
               <img
                 data-testid="about-photo"
-                src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=900&auto=format&fit=crop"
+                src="https://customer-assets.emergentagent.com/job_hero-portfolio-10/artifacts/0qvltv9m_1772100563637.png"
                 alt="Antony Martin"
-                className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 ease-out scale-105 group-hover:scale-100"
+                className="w-full h-full object-cover object-top grayscale group-hover:grayscale-0 transition-all duration-700 ease-out scale-105 group-hover:scale-100"
               />
               {/* Cyan tint overlay */}
               <div
