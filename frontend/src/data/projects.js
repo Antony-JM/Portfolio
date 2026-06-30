@@ -46,30 +46,27 @@ export const PROJECTS = [
       "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1600&auto=format&fit=crop",
     tag: "Power BI · Snowflake",
     description:
-      "Case study migrating a legacy BI reporting setup to Power BI, including the shift from an on-premises source to a cloud data warehouse.",
+      "A case study migrating an existing hospital quality KPI dashboard from Tableau to Power BI, including moving the underlying dataset from PostgreSQL to Snowflake.",
     overview:
-      "A case study documenting the migration of a legacy BI reporting setup (Tableau/SSRS-style reports) to Power BI, including the underlying shift from an on-premises data source to a cloud data warehouse.",
+      "A case study migrating an existing hospital quality KPI dashboard from Tableau to Power BI, including moving the underlying dataset from a local PostgreSQL database to Snowflake, a cloud-native data warehouse.",
     problem:
-      "The legacy stack worked but didn't scale: refreshes were brittle, governance was tribal, and stakeholders waited days for changes. Reports lived in three tools, the on-prem source was creaking, and there was no shared semantic layer.",
+      "Organizations relying on older or siloed BI tools face growing maintenance costs and limited scalability. Migrating reporting to a new platform isn't a like-for-like rebuild — calculations, data models, and visual conventions don't translate directly between tools, and the underlying data architecture often needs to move in parallel.",
     approach: [
-      "Inventoried every active report, scored it by usage and business value, and retired the long tail before touching anything new.",
-      "Set up Snowflake as the warehouse and modelled the highest-value subject areas first with conformed dimensions.",
-      "Rebuilt the surviving reports in Power BI on top of the Snowflake model, locking definitions inside a single semantic layer.",
-      "Ran old and new side-by-side for two reporting cycles before flipping access, then sunsetted the legacy reports.",
+      "Audited my existing Tableau dashboard (built for the Healthcare KPI Dashboard project), documenting its data sources, calculated fields, and design choices before starting the rebuild.",
+      "Migrated the underlying hospital_kpi_summary dataset from PostgreSQL to Snowflake, validating that row counts matched exactly between source and target.",
+      "Rebuilt the data model and visuals in Power BI, translating Tableau-specific logic (LOD expressions, reference lines) into Power BI equivalents (DAX measures, analytics-pane constant lines).",
+      "Validated the migration by comparing output values for a sample of states across both platforms to confirm consistency before treating the migration as complete.",
     ],
-    debugging:
-      "Row counts matched at the table level but two KPIs were quietly off by ~3% in the new reports. It turned out the legacy SQL silently filtered cancelled records via a join condition rather than a WHERE clause — rebuilt the model to make that filter explicit and added a reconciliation view for ongoing trust.",
+    debugging: null,
     designDecisions: [
-      "Refused a 1:1 like-for-like rebuild — used the migration as a forcing function to delete reports nobody actually opened.",
-      "Treated the semantic layer as the product; reports became thin views on top of governed measures.",
-      "Documented every measure definition in-tool, so the next analyst doesn't have to ask 'why this number'.",
+      "Tableau's reference line feature has no direct equivalent in Power BI. Rebuilt the 1.0 readmission benchmark as a DAX measure (Benchmark = 1.0) and added it as a constant line via the Analytics pane — same visual effect through a different mechanism.",
+      "Tableau LOD expressions and Power BI DAX use fundamentally different calculation engines. Where the original used an LOD to calculate average mortality independent of the view's filter context, Power BI required a DAX measure using CALCULATE and ALLEXCEPT to control filter context explicitly, rather than relying on Tableau's implicit dimension-scoping.",
+      "Power BI has no native equivalent to Tableau's Border-by-field encoding (used to flag hospitals facing payment reductions). Replaced this with conditional formatting on the data labels combined with a small icon indicator — prioritizing functional parity over exact visual replication.",
+      "Chose to validate the migration against specific, sampled states rather than attempting a full automated row-by-row comparison, given the project's scope — a deliberate tradeoff between migration speed and validation rigor that I'd revisit with an automated diff script if this were a production migration.",
+      "Kept color logic consistent with the original Tableau dashboard (sequential gradient for mortality/HAC, diverging centered at 1.0 for readmissions) rather than defaulting to Power BI's standard theme palette, to preserve the same at-a-glance interpretation across both versions.",
     ],
     tools: ["Power BI", "Tableau", "Snowflake", "SQL"],
-    skills: [
-      "Data Migration",
-      "Semantic Modeling",
-      "Stakeholder Management",
-    ],
+    skills: ["Data Migration", "DAX", "Data Validation"],
   },
   {
     id: 3,
