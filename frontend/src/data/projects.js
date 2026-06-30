@@ -77,26 +77,33 @@ export const PROJECTS = [
       "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1600&auto=format&fit=crop",
     tag: "PostgreSQL · SQL",
     description:
-      "From-scratch modeling project that turns raw unstructured source data into clean, reusable SQL views ready for reporting and analysis.",
+      "A SQL data modeling project turning raw, messy public CMS healthcare data into a clean, validated, reusable reporting schema in PostgreSQL.",
     overview:
-      "A from-scratch data modeling project demonstrating the process of taking raw, unstructured source data and building clean, reusable SQL views suitable for reporting and analysis.",
+      "A SQL data modeling project demonstrating the process of taking raw, messy public healthcare data and building a clean, validated, reusable reporting schema in PostgreSQL.",
     problem:
-      "Raw source dumps arrived denormalised, inconsistently typed, and full of implicit business rules buried in column names. Anyone writing analysis on top had to re-derive the same joins and filters every time.",
+      "Raw operational data is rarely analysis-ready. CMS's public hospital quality datasets span multiple separate files, use inconsistent placeholder values for missing data, and require careful joins to become a single usable reporting source.",
     approach: [
-      "Profiled every raw table — nulls, cardinality, distributions — before writing any DDL.",
-      "Designed a layered SQL architecture: raw → staging → marts, with strict naming conventions at each layer.",
-      "Built dimension and fact views in the mart layer with grain explicitly stated in the view comment.",
-      "Added a small suite of data-quality SQL checks that any analyst can run before trusting a number.",
+      "Selected three real public CMS datasets (Hospital General Information, Hospital Readmissions Reduction Program, HAC Reduction Program, plus Complications and Deaths for mortality), each with different structures and over a dozen columns.",
+      "Designed the schema by mapping how the datasets relate (all join on Facility ID to a central hospital reference table) before writing any SQL.",
+      "Built clean, layered SQL views — one cleaning view per source dataset, then one combined reporting view joining all of them into a single analysis-ready table.",
+      "Handled real data quality issues explicitly — CMS represents missing values as text strings like \"Not Available\" inside otherwise-numeric columns, which breaks naive type casting. Imported all uncertain fields as VARCHAR first, then used regex pattern matching to safely cast to NUMERIC only where the value was genuinely numeric.",
+      "Documented and tested every design decision against the data itself rather than assuming column behavior — including catching and fixing a real bug where an assumed value format (\"Y\"/\"N\") didn't match the actual data (\"Yes\"/\"No\"/\"N/A\").",
     ],
-    debugging:
-      "An aggregate row count refused to match the source after the first staging pass. After an hour of suspecting the SQL, the culprit turned out to be Unicode whitespace in one of the join keys — added a trim/normalise step in staging and a regression test so it never happens again.",
+    debugging: null,
     designDecisions: [
-      "Kept the raw layer untouched and append-only — debugging upstream issues should never require a re-import.",
-      "Used views, not materialised tables, until performance demanded otherwise — easier to evolve.",
-      "Documented grain and intended use on every mart view so consumers stop guessing.",
+      "Imported all numeric-looking fields as VARCHAR rather than NUMERIC or INT at the table level, since CMS consistently embeds non-numeric placeholder text (e.g. \"Not Available\") inside fields that otherwise hold scores and counts. Casting was deferred to the view layer, where regex validation (~ '^[0-9.]+$') ensured only genuinely numeric values were converted, with everything else safely returned as NULL instead of throwing an import error.",
+      "Built one clean view per source table rather than one large combined view immediately, isolating data-cleaning logic (type casting, filtering footnoted rows) from join logic. This made it possible to validate and debug each source independently before combining them — which is exactly how a real bug was caught: tracing a payment-reduction flag that returned no true values back to a single incorrect assumption in one isolated view, rather than hunting through one large, tangled query.",
+      "Distinguished between FALSE and NULL when modeling the payment-reduction flag, since CMS records \"N/A\" (no data reported) separately from an explicit \"No.\" Collapsing both into FALSE would have been technically valid SQL but factually incorrect, since \"no data\" and \"confirmed no penalty\" are not the same claim.",
+      "Used views rather than materialized views or physical tables for the reporting layer, since the underlying data updates periodically (CMS refreshes these datasets quarterly) and the dataset size doesn't yet justify the maintenance overhead of materialization — documented as a deliberate tradeoff rather than a default choice.",
+      "Chose Facility ID as the consistent join key across all sources after first verifying its format matched exactly across tables (same length, same zero-padding) rather than assuming compatibility, since a silent mismatch here would cause joins to fail without any visible error.",
     ],
     tools: ["PostgreSQL", "SQL"],
-    skills: ["Database Design", "Data Modeling", "Data Quality"],
+    skills: [
+      "Database Design",
+      "Data Modeling",
+      "Data Validation",
+      "ER Diagrams",
+    ],
   },
   {
     id: 4,
