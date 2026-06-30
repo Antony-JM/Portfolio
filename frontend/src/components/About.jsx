@@ -21,7 +21,7 @@ export const About = () => {
     <section
       id="about"
       data-testid="about-section"
-      className="relative w-full bg-[#030303] py-24 md:py-36 overflow-hidden"
+      className="relative w-full bg-[#030303] py-20 md:py-32 overflow-hidden scroll-mt-24"
     >
       {/* Subtle ambient glow */}
       <div
@@ -31,7 +31,7 @@ export const About = () => {
 
       <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-12">
         {/* Section label */}
-        <div className="flex items-center gap-3 mb-16">
+        <div className="flex items-center gap-3 mb-12 md:mb-16">
           <span className="font-mono text-[11px] uppercase tracking-[0.32em] text-[#00E5FF]">
             01 /
           </span>
@@ -46,9 +46,9 @@ export const About = () => {
           {/* Photo */}
           <div
             data-testid="about-photo-wrapper"
-            className="md:col-span-5 relative group"
+            className="md:col-span-5 relative group mx-auto md:mx-0 w-full max-w-md md:max-w-none"
           >
-            <div className="relative aspect-[4/5] w-full max-w-md overflow-hidden rounded-sm border border-white/10">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-white/10">
               <img
                 data-testid="about-photo"
                 src="https://customer-assets.emergentagent.com/job_hero-portfolio-10/artifacts/0qvltv9m_1772100563637.png"

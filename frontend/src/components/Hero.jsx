@@ -5,7 +5,7 @@ export const Hero = () => {
     <section
       id="home"
       data-testid="hero-section"
-      className="relative w-full min-h-screen flex items-center justify-center overflow-hidden bg-[#030303] pt-28 pb-24"
+      className="relative w-full min-h-screen flex items-center justify-center overflow-hidden bg-[#030303] pt-28 pb-24 scroll-mt-24"
     >
       {/* Grid overlay */}
       <div

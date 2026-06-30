@@ -69,7 +69,7 @@ export const Skills = () => {
     <section
       id="skills"
       data-testid="skills-section"
-      className="relative w-full bg-[#030303] py-24 md:py-36 overflow-hidden"
+      className="relative w-full bg-[#030303] py-20 md:py-32 overflow-hidden scroll-mt-24"
     >
       {/* Ambient glow */}
       <div
@@ -128,7 +128,7 @@ export const Skills = () => {
                   <div
                     key={name}
                     data-testid={`skill-${name.toLowerCase().replace(/\s+/g, "-")}`}
-                    className="group relative flex flex-col items-start gap-4 p-5 md:p-6 bg-[#0A0A0C] border border-white/5 rounded-sm hover:border-[#00E5FF]/40 transition-colors duration-500 overflow-hidden"
+                    className="group relative flex flex-col items-start gap-4 p-5 md:p-6 bg-[#0A0A0C] border border-white/5 rounded-sm hover:border-[#00E5FF]/40 transition-colors duration-500 overflow-hidden h-full"
                   >
                     {/* Icon */}
                     <div className="relative inline-flex items-center justify-center w-11 h-11 rounded-sm bg-white/[0.03] border border-white/5 group-hover:border-[#00E5FF]/30 transition-colors duration-500">

@@ -56,7 +56,7 @@ export const Contact = () => {
     <section
       id="contact"
       data-testid="contact-section"
-      className="relative w-full bg-[#030303] py-24 md:py-36 overflow-hidden"
+      className="relative w-full bg-[#030303] py-20 md:py-32 overflow-hidden scroll-mt-24"
     >
       {/* Ambient glow */}
       <div
