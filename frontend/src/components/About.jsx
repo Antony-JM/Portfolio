@@ -63,7 +63,7 @@ export const About = () => {
               {/* Bottom gradient + tag */}
               <div className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-[#030303] via-[#030303]/70 to-transparent">
                 <span className="font-mono text-[10px] uppercase tracking-[0.32em] text-[#00E5FF]">
-                  · Currently in Berlin
+                  · Currently in India
                 </span>
               </div>
             </div>
