@@ -5,7 +5,7 @@ export const PROJECTS = [
   {
     id: 1,
     slug: "healthcare-kpi-analytics",
-    title: "Healthcare KPI Analytics",
+    title: "Healthcare KPI Dashboard",
     category: "Dashboards",
     image:
       "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=1600&auto=format&fit=crop",
@@ -15,22 +15,27 @@ export const PROJECTS = [
     overview:
       "An interactive dashboard tracking core hospital quality and outcome metrics — 30-day Mortality, Readmissions, and Hospital-Acquired Conditions (HAC) — built on public CMS Hospital Compare data, giving a single view to compare hospital performance across states.",
     problem:
-      "CMS publishes rich hospital-level quality data, but it ships as a dozen disjoint flat files with inconsistent grain and naming. There was no single, navigable view to compare hospitals on the outcomes that actually matter to patients and payers.",
+      "Hospitals are measured on standardized CMS quality metrics that affect patient outcomes, regulatory compliance, and Medicare reimbursement. These metrics are published across separate CMS datasets, making it hard to see a hospital's full quality picture in one place or compare performance across states at a glance.",
     approach: [
-      "Pulled the public CMS Hospital Compare files and staged them in PostgreSQL with a thin raw layer that preserved provenance.",
-      "Designed a star-shaped model with a hospital dimension and one fact per measure family (mortality, readmission, HAC).",
-      "Wrote reusable SQL views to harmonise measure IDs, denominators and reporting periods so downstream Tableau worksheets stayed simple.",
-      "Built a Tableau workbook with a state-level overview, hospital-level drill-down, and peer benchmarking against state and national averages.",
+      "Sourced and modeled the data in PostgreSQL — pulled three CMS public datasets (Hospital General Information, Hospital Readmissions Reduction Program, HAC Reduction Program, and Complications and Deaths for mortality), loaded them into PostgreSQL, and built SQL views to clean, validate, and join them into a single reporting table.",
+      "Handled real-world data quality issues — CMS represents missing data as text strings (e.g. \"Not Available\") inside otherwise-numeric fields, which breaks naive type casting. Used regex-based validation in SQL to safely cast scores to numeric only where valid, importing uncertain fields as text first rather than assuming a clean numeric load.",
+      "Built the dashboard in Tableau — KPI summary cards, sortable and color-coded bar charts per metric, a reference line at the national readmission benchmark (1.0), and a visual flag distinguishing hospitals facing actual CMS payment reductions.",
+      "Validated results against known benchmarks — cross-checked computed mortality rates against published clinical ranges (e.g. CABG ~2–3%, pneumonia and stroke higher) to confirm the pipeline produced trustworthy numbers, not just technically valid ones.",
     ],
     debugging:
-      "A handful of hospitals appeared as outliers with implausibly high readmission rates. The trail led back to denominators being treated as integers when CMS suppresses small-sample counts with a sentinel value — once those rows were filtered explicitly, the rates snapped back into the expected range.",
+      "While building the payment-reduction flag, my initial SQL logic returned zero \"true\" values — every hospital showed as not penalized, which didn't match expectations. Tracing it back, the raw CMS field stored the value as the full word \"Yes\" rather than the single letter I'd assumed, and a separate \"N/A\" category needed to be treated as missing data rather than collapsed into \"No.\" Fixing this meant the difference between a flag that looked like it worked and one that was actually correct — a reminder that validating against real distinct values beats assuming a column's format upfront.",
     designDecisions: [
-      "Anchored the dashboard on three outcome metrics instead of trying to surface every CMS measure — clarity over completeness.",
-      "Used state-level navigation as the entry point because that's how regional comparisons are usually framed in practice.",
-      "Kept peer benchmarking inline next to each hospital number so context is never one click away.",
+      "Used a diverging color scale centered at the readmission benchmark (1.0) rather than a simple gradient, so hospitals performing better or worse than expected are immediately distinguishable, not just relatively ranked.",
+      "Added a border indicator, not just color, on HAC bars for hospitals facing real CMS payment penalties — tying the visual directly to a financial consequence rather than an abstract score.",
+      "Scoped out Length of Stay, since that metric is typically sourced from internal claims systems rather than public CMS reporting, and noted that gap explicitly rather than approximating it.",
     ],
     tools: ["Tableau", "PostgreSQL", "SQL"],
-    skills: ["Healthcare Analytics", "Data Modeling", "BI / Dashboards"],
+    skills: [
+      "Data Modeling",
+      "Data Validation",
+      "Healthcare Analytics",
+      "Dashboard Design",
+    ],
   },
   {
     id: 2,
