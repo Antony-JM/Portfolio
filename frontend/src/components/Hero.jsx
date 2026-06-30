@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight, Mail, FileText } from "lucide-react";
 
 export const Hero = () => {
   return (
@@ -111,6 +111,17 @@ export const Hero = () => {
           >
             <span>View Portfolio</span>
             <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </a>
+
+          <a
+            href="https://customer-assets.emergentagent.com/job_hero-portfolio-10/artifacts/ajci61xn_Antony%20Analyst%20Resume.pdf"
+            data-testid="hero-cta-resume"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center justify-center gap-2 border border-white/15 text-white font-mono text-xs uppercase tracking-[0.22em] px-7 py-4 rounded-full hover:border-[#00E5FF] hover:text-[#00E5FF] transition-colors duration-300"
+          >
+            <FileText className="w-4 h-4" />
+            <span>Resume</span>
           </a>
         </div>
 
