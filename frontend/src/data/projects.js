@@ -114,26 +114,26 @@ export const PROJECTS = [
       "https://images.unsplash.com/photo-1581090700227-1e37b190418e?q=80&w=1600&auto=format&fit=crop",
     tag: "Power Automate · Forms",
     description:
-      "Lightweight workflow tool replacing a manual intake/tracking process with a structured form, automated routing and a connected dashboard.",
+      "A lightweight workflow automation tool replacing a manual intake and tracking process with a structured form, automated routing, and a connected dashboard.",
     overview:
-      "A lightweight workflow automation tool replacing a manual intake/tracking process with a structured form, automated routing, and a connected dashboard for visibility.",
+      "A lightweight workflow automation tool replacing a manual intake and tracking process with a structured form, automated routing, and a connected dashboard for visibility.",
     problem:
-      "Requests were arriving over email and chat, getting lost, and the team had no way to see where anything stood. Status updates depended on whoever happened to remember.",
+      "Manual intake processes handled through email or spreadsheets are slow, error-prone, and hard to monitor at scale. There's no single source of truth for status, volume, or turnaround time, and tracking requests requires manually checking multiple inboxes or files.",
     approach: [
-      "Mapped the existing manual flow with the team to find the actual hand-offs (not the imagined ones).",
-      "Replaced the inbox-as-queue with a structured form that captured the minimum fields needed to route correctly.",
-      "Wired Power Automate flows to route, notify, and timestamp each step into a shared store.",
-      "Surfaced the live queue in a Power BI dashboard so anyone can see status, age, and bottlenecks at a glance.",
+      "Built a structured intake form (Microsoft Forms) replacing free-text email requests with defined fields: request type, priority, requester, department, and target date.",
+      "Automated the workflow with Power Automate — new submissions trigger an acknowledgment email to the requester, a notification to the reviewing team, and an automatic write to a tracking data source.",
+      "Connected a Power BI dashboard showing submission volume over time, status breakdown, requests by department and type, and turnaround time — giving visibility that didn't exist with the manual process.",
     ],
-    debugging:
-      "A subset of requests stalled silently — the flow looked successful but the dashboard didn't update. The flow was completing before a downstream connector finished writing, and the next read raced ahead of it. Added an explicit wait + retry, and a small audit log so future hiccups surface immediately.",
+    debugging: null,
     designDecisions: [
-      "Shipped the smallest possible form first — adding fields is easy, removing them is political.",
-      "Made status visible to requesters, not just operators — kills 80% of the 'any update?' messages.",
-      "Built the dashboard on the same store the flow writes to, so there's exactly one source of truth.",
+      "Designed the form's \"Request Type\" field as a fixed dropdown (New Report, Modify Existing, Data Question) instead of free text, since the entire point of the dashboard depends on requests being categorizable — a free-text field would have produced inconsistent values that couldn't be reliably grouped or charted later.",
+      "Split the automation into two distinct triggers — one firing on submission (acknowledgment + notification) and a separate one firing on status change (logging the resolution timestamp) — rather than a single flow handling the full lifecycle. This kept each flow simple to debug independently and meant a failure in the notification step couldn't silently prevent the timestamp from being logged.",
+      "Used a single structured data store (Excel/SharePoint list) as the landing point for all flow outputs, rather than writing to multiple disconnected locations, so the Power BI dashboard could connect to one consistent source instead of merging fragmented data.",
+      "Built turnaround time as a calculated field (date resolved minus date submitted) rather than asking requesters or reviewers to manually log duration — removing a step that depends on human follow-through and is therefore prone to being skipped or entered incorrectly.",
+      "Prioritized notification reliability over notification volume — sending one consolidated email per event rather than multiple smaller alerts — to avoid the tool itself becoming another source of inbox noise it was meant to reduce.",
     ],
     tools: ["Power Automate", "Microsoft Forms", "Power BI"],
-    skills: ["Workflow Automation", "Process Design", "Stakeholder Mapping"],
+    skills: ["Workflow Automation", "Process Design"],
   },
   {
     id: 5,
