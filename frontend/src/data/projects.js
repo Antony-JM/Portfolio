@@ -181,30 +181,27 @@ export const PROJECTS = [
   },
   {
     id: 6,
-    slug: "north-star-cockpit",
-    title: "North Star Cockpit",
-    category: "Dashboards",
+    slug: "surplus-stock-recovery",
+    title: "Strategic Redesign of Surplus Stock Recovery Processes",
+    category: "Reports",
     image:
-      "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=1600&auto=format&fit=crop",
-    tag: "Looker",
+      "https://images.unsplash.com/photo-1553413077-190dd305871c?q=80&w=1600&auto=format&fit=crop",
+    tag: "Process · Strategy",
     description:
-      "Single-pane KPI cockpit for the C-suite — north star metric, leading indicators and alerting.",
+      "Aligning operational workflows with a \"follow the money\" principle to recover value from stock that wasn't moving through traditional channels.",
     overview:
-      "A single-pane KPI cockpit for the C-suite that focuses on the north star metric, its leading indicators, and threshold-based alerting.",
-    problem:
-      "Leadership had thirty dashboards and no shared definition of 'how are we doing'. Reviews started with 20 minutes of reconciling numbers before any decisions were made.",
-    approach: [
-      "Defined the north star and three leading indicators with the exec team — locked in writing.",
-      "Built a single Looker dashboard on top of a governed model so every other view derives from the same source.",
-      "Added threshold-based alerting so the team gets pinged before the next review meeting, not during.",
-    ],
+      "The objective was to align operational workflows with the company's \"follow the money\" principle by recovering value from stock that was not moving through traditional channels.",
+    problem: null,
+    approach: [],
     debugging: null,
-    designDecisions: [
-      "One screen, one scroll — anything that didn't fit got cut on purpose.",
-      "Alerts go to humans, not to dashboards — the dashboard is the explanation, not the trigger.",
+    designDecisions: [],
+    tools: [],
+    skills: [
+      "Process Mapping",
+      "Financial Analysis",
+      "Inventory Management Strategy",
+      "Change Management",
     ],
-    tools: ["Looker", "SQL"],
-    skills: ["KPI Design", "Executive Reporting"],
   },
 ];
 

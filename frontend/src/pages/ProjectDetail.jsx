@@ -216,36 +216,40 @@ export const ProjectDetail = () => {
                 data-testid="section-tools-skills"
               >
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-                  <div>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#5F5F66] block mb-3">
-                      Tools
-                    </span>
-                    <ul className="space-y-2">
-                      {project.tools.map((t) => (
-                        <li
-                          key={t}
-                          className="font-sans text-base text-white"
-                        >
-                          {t}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#5F5F66] block mb-3">
-                      Skills
-                    </span>
-                    <ul className="space-y-2">
-                      {project.skills.map((t) => (
-                        <li
-                          key={t}
-                          className="font-sans text-base text-white"
-                        >
-                          {t}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  {project.tools && project.tools.length > 0 && (
+                    <div>
+                      <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#5F5F66] block mb-3">
+                        Tools
+                      </span>
+                      <ul className="space-y-2">
+                        {project.tools.map((t) => (
+                          <li
+                            key={t}
+                            className="font-sans text-base text-white"
+                          >
+                            {t}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  {project.skills && project.skills.length > 0 && (
+                    <div>
+                      <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#5F5F66] block mb-3">
+                        Skills
+                      </span>
+                      <ul className="space-y-2">
+                        {project.skills.map((t) => (
+                          <li
+                            key={t}
+                            className="font-sans text-base text-white"
+                          >
+                            {t}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
               </Section>
             );
