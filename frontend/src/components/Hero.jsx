@@ -71,10 +71,10 @@ export const Hero = () => {
           className="animate-hero-fade-up font-sans font-black tracking-[-0.04em] leading-[0.92] text-white text-[3.25rem] sm:text-7xl md:text-8xl lg:text-[9rem]"
           style={{ animationDelay: "0.15s" }}
         >
-          Alex
+          Antony
           <br />
           <span className="text-white">
-            Morgan<span className="text-[#00E5FF]">.</span>
+            Martin<span className="text-[#00E5FF]">.</span>
           </span>
         </h1>
 
