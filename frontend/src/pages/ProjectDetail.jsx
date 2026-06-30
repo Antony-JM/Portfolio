@@ -233,19 +233,19 @@ export const ProjectDetail = () => {
                 label="Tools & skills"
                 data-testid="section-tools-skills"
               >
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
                   {project.tools && project.tools.length > 0 && (
                     <div>
-                      <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#5F5F66] block mb-4">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#5F5F66] block mb-3">
                         Tools
                       </span>
-                      <ol className="space-y-2 list-none">
+                      <ol className="space-y-1.5 list-none">
                         {project.tools.map((t, i) => (
                           <li
                             key={t}
-                            className="flex gap-3 font-sans text-base text-white"
+                            className="flex items-baseline gap-3 font-sans text-base text-white leading-snug"
                           >
-                            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#00E5FF] pt-1.5 shrink-0">
+                            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#00E5FF] tabular-nums shrink-0 w-5">
                               {String(i + 1).padStart(2, "0")}
                             </span>
                             <span>{t}</span>
@@ -256,16 +256,16 @@ export const ProjectDetail = () => {
                   )}
                   {project.skills && project.skills.length > 0 && (
                     <div>
-                      <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#5F5F66] block mb-4">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#5F5F66] block mb-3">
                         Skills
                       </span>
-                      <ol className="space-y-2 list-none">
+                      <ol className="space-y-1.5 list-none">
                         {project.skills.map((t, i) => (
                           <li
                             key={t}
-                            className="flex gap-3 font-sans text-base text-white"
+                            className="flex items-baseline gap-3 font-sans text-base text-white leading-snug"
                           >
-                            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#00E5FF] pt-1.5 shrink-0">
+                            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#00E5FF] tabular-nums shrink-0 w-5">
                               {String(i + 1).padStart(2, "0")}
                             </span>
                             <span>{t}</span>
