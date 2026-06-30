@@ -16,13 +16,13 @@ const PROJECTS = [
   },
   {
     id: 2,
-    title: "Churn Whisperer",
+    title: "Legacy-to-Modern Platform Migration",
     description:
-      "Gradient-boosted model predicting subscriber churn 30 days out with 0.91 AUC, deployed weekly.",
-    category: "Machine Learning",
+      "A case study documenting the migration of a legacy BI reporting setup (Tableau/SSRS-style reports) to Power BI, including the underlying shift from an on-premises data source to a cloud data warehouse.",
+    category: "Dashboards",
     image:
-      "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1200&auto=format&fit=crop",
-    tag: "Python · XGBoost",
+      "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1200&auto=format&fit=crop",
+    tag: "Power BI · Snowflake",
   },
   {
     id: 3,
