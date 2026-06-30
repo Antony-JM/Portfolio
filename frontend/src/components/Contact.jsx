@@ -11,13 +11,13 @@ const SOCIALS = [
   },
   {
     label: "GitHub",
-    href: "https://github.com",
+    href: "https://github.com/Antony-JM",
     Icon: Github,
     testid: "contact-social-github",
   },
   {
     label: "X (Twitter)",
-    href: "https://x.com",
+    href: "https://x.com/Antony_Jomart",
     Icon: Twitter,
     testid: "contact-social-twitter",
   },

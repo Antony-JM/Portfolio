@@ -3,7 +3,7 @@ import { Github, Linkedin, Twitter } from "lucide-react";
 const SOCIALS = [
   {
     label: "GitHub",
-    href: "https://github.com",
+    href: "https://github.com/Antony-JM",
     Icon: Github,
     testid: "social-github",
   },
@@ -15,7 +15,7 @@ const SOCIALS = [
   },
   {
     label: "X (Twitter)",
-    href: "https://x.com",
+    href: "https://x.com/Antony_Jomart",
     Icon: Twitter,
     testid: "social-twitter",
   },
