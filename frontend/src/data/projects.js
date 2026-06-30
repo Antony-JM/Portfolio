@@ -137,30 +137,26 @@ export const PROJECTS = [
   },
   {
     id: 5,
-    slug: "forecast-os",
-    title: "Forecast OS",
-    category: "Machine Learning",
+    slug: "corporate-travel-optimisation",
+    title: "Data-Driven Optimisation of Corporate Travel Spending",
+    category: "Reports",
     image:
-      "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1600&auto=format&fit=crop",
-    tag: "Prophet · LightGBM",
+      "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=1600&auto=format&fit=crop",
+    tag: "SPSS · Excel",
     description:
-      "Time-series forecasting pipeline blending Prophet and LightGBM for weekly operational planning.",
+      "A strategic collaboration with Ortharize to analyze travel spending patterns and develop predictive forecasting models for corporate cost-control.",
     overview:
-      "A time-series forecasting pipeline blending Prophet and LightGBM that feeds weekly operational planning across multiple SKUs.",
-    problem:
-      "Weekly planning was driven by gut-feel rolling averages — they over-reacted to noise and under-reacted to genuine trend changes, costing the team in both stockouts and excess inventory.",
-    approach: [
-      "Established a backtesting harness with rolling-origin evaluation so every model change is comparable.",
-      "Used Prophet for the trend/seasonality decomposition and LightGBM for residual learning with exogenous features.",
-      "Productionised the pipeline as a weekly job with stored forecasts and a confidence band per SKU.",
-    ],
+      "A strategic collaboration with Ortharize to analyze travel spending patterns and develop predictive forecasting models for corporate cost-control.",
+    problem: null,
+    approach: [],
     debugging: null,
-    designDecisions: [
-      "Kept Prophet for interpretability and LightGBM for accuracy — pair beats either alone.",
-      "Shipped a confidence band, not a single number — planners trust ranges more than point estimates.",
+    designDecisions: [],
+    tools: ["IBM SPSS Statistics", "Excel (DADM)"],
+    skills: [
+      "Quantitative Modeling",
+      "Risk Mitigation",
+      "Stakeholder Management",
     ],
-    tools: ["Python", "Prophet", "LightGBM"],
-    skills: ["Forecasting", "MLOps", "Backtesting"],
   },
   {
     id: 6,

@@ -115,112 +115,143 @@ export const ProjectDetail = () => {
 
         {/* Body sections */}
         <div className="mt-20 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14">
-          {/* Overview */}
-          <Section
-            number="01"
-            label="Overview"
-            data-testid="section-overview"
-          >
-            <p>{project.overview}</p>
-          </Section>
+          {(() => {
+            let n = 0;
+            const num = () => String(++n).padStart(2, "0");
+            const sections = [];
 
-          {/* Problem */}
-          <Section
-            number="02"
-            label="The problem"
-            data-testid="section-problem"
-          >
-            <p>{project.problem}</p>
-          </Section>
+            if (project.overview) {
+              sections.push(
+                <Section
+                  key="overview"
+                  number={num()}
+                  label="Overview"
+                  data-testid="section-overview"
+                >
+                  <p>{project.overview}</p>
+                </Section>
+              );
+            }
 
-          {/* Approach */}
-          <Section
-            number="03"
-            label="My approach"
-            data-testid="section-approach"
-          >
-            <ol className="space-y-4 list-none">
-              {project.approach.map((step, i) => (
-                <li key={i} className="flex gap-4">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#00E5FF] pt-1 shrink-0">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span>{step}</span>
-                </li>
-              ))}
-            </ol>
-          </Section>
+            if (project.problem) {
+              sections.push(
+                <Section
+                  key="problem"
+                  number={num()}
+                  label="The problem"
+                  data-testid="section-problem"
+                >
+                  <p>{project.problem}</p>
+                </Section>
+              );
+            }
 
-          {/* Debugging story (only if present) */}
-          {project.debugging && (
-            <Section
-              number="04"
-              label="Debugging story"
-              data-testid="section-debugging"
-              accentIcon={<Bug className="w-3.5 h-3.5 text-[#00E5FF]" />}
-            >
-              <p>{project.debugging}</p>
-            </Section>
-          )}
+            if (project.approach && project.approach.length > 0) {
+              sections.push(
+                <Section
+                  key="approach"
+                  number={num()}
+                  label="My approach"
+                  data-testid="section-approach"
+                >
+                  <ol className="space-y-4 list-none">
+                    {project.approach.map((step, i) => (
+                      <li key={i} className="flex gap-4">
+                        <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#00E5FF] pt-1 shrink-0">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <span>{step}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </Section>
+              );
+            }
 
-          {/* Design decisions */}
-          <Section
-            number={project.debugging ? "05" : "04"}
-            label="Key design decisions"
-            data-testid="section-design-decisions"
-          >
-            <ul className="space-y-3 list-none">
-              {project.designDecisions.map((d, i) => (
-                <li key={i} className="flex gap-3">
-                  <span
-                    aria-hidden="true"
-                    className="mt-2.5 w-1.5 h-1.5 rounded-full bg-[#00E5FF] shrink-0"
-                  />
-                  <span>{d}</span>
-                </li>
-              ))}
-            </ul>
-          </Section>
+            if (project.debugging) {
+              sections.push(
+                <Section
+                  key="debugging"
+                  number={num()}
+                  label="Debugging story"
+                  data-testid="section-debugging"
+                  accentIcon={<Bug className="w-3.5 h-3.5 text-[#00E5FF]" />}
+                >
+                  <p>{project.debugging}</p>
+                </Section>
+              );
+            }
 
-          {/* Tools & skills */}
-          <Section
-            number={project.debugging ? "06" : "05"}
-            label="Tools & skills"
-            data-testid="section-tools-skills"
-          >
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-              <div>
-                <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#5F5F66] block mb-3">
-                  Tools
-                </span>
-                <ul className="space-y-2">
-                  {project.tools.map((t) => (
-                    <li
-                      key={t}
-                      className="font-sans text-base text-white"
-                    >
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#5F5F66] block mb-3">
-                  Skills
-                </span>
-                <ul className="space-y-2">
-                  {project.skills.map((t) => (
-                    <li
-                      key={t}
-                      className="font-sans text-base text-white"
-                    >
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </Section>
+            if (
+              project.designDecisions &&
+              project.designDecisions.length > 0
+            ) {
+              sections.push(
+                <Section
+                  key="design"
+                  number={num()}
+                  label="Key design decisions"
+                  data-testid="section-design-decisions"
+                >
+                  <ul className="space-y-3 list-none">
+                    {project.designDecisions.map((d, i) => (
+                      <li key={i} className="flex gap-3">
+                        <span
+                          aria-hidden="true"
+                          className="mt-2.5 w-1.5 h-1.5 rounded-full bg-[#00E5FF] shrink-0"
+                        />
+                        <span>{d}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </Section>
+              );
+            }
+
+            sections.push(
+              <Section
+                key="tools"
+                number={num()}
+                label="Tools & skills"
+                data-testid="section-tools-skills"
+              >
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                  <div>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#5F5F66] block mb-3">
+                      Tools
+                    </span>
+                    <ul className="space-y-2">
+                      {project.tools.map((t) => (
+                        <li
+                          key={t}
+                          className="font-sans text-base text-white"
+                        >
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#5F5F66] block mb-3">
+                      Skills
+                    </span>
+                    <ul className="space-y-2">
+                      {project.skills.map((t) => (
+                        <li
+                          key={t}
+                          className="font-sans text-base text-white"
+                        >
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </Section>
+            );
+
+            return sections;
+          })()}
         </div>
 
         {/* Next project + back */}
