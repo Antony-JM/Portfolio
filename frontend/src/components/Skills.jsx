@@ -11,6 +11,10 @@ import {
   GitBranch,
   Layers,
   Workflow,
+  Map,
+  ShieldCheck,
+  Users,
+  GitMerge,
 } from "lucide-react";
 
 const GROUPS = [
@@ -45,6 +49,17 @@ const GROUPS = [
       { name: "BigQuery", Icon: Layers },
       { name: "dbt", Icon: Workflow },
       { name: "Git", Icon: GitBranch },
+    ],
+  },
+  {
+    id: "process",
+    label: "Business & Process",
+    eyebrow: "04",
+    skills: [
+      { name: "Process Mapping", Icon: Map },
+      { name: "Risk Mitigation", Icon: ShieldCheck },
+      { name: "Stakeholder Mgmt", Icon: Users },
+      { name: "Change Management", Icon: GitMerge },
     ],
   },
 ];
