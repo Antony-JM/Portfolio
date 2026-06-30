@@ -83,6 +83,37 @@ export const PROJECTS = [
   },
   {
     id: 3,
+    slug: "surplus-stock-recovery",
+    title: "Strategic Redesign of Surplus Stock Recovery Processes",
+    category: "Reports",
+    image:
+      "https://images.unsplash.com/photo-1553413077-190dd305871c?q=80&w=1600&auto=format&fit=crop",
+    tag: "Process · Strategy",
+    description:
+      "Aligning operational workflows with a \"follow the money\" principle to recover value from stock that wasn't moving through traditional channels — tripling quarterly surplus revenue from £50K to £150K.",
+    overview:
+      "Everything at NEXT is underpinned by a clear financial goal: the delivery of long-term, sustainable growth in Earnings Per Share. Achieving this requires healthy margins through efficient product sourcing and disciplined stock management. This project was a strategic initiative within the Online business — a channel that now accounts for a significant portion of total group sales — to ensure that surplus inventory was treated as working capital rather than stagnant assets. The objective was to align operational workflows with the company's \"follow the money\" principle by recovering value from stock that was not moving through traditional channels.",
+    problem:
+      "Prior to this initiative, the management of surplus stock was reactive and inefficient, resulting in stagnant quarterly revenue of approximately £50K. This represented \"trapped capital\" — stock that was physically present but not accurately reflected in the digital inventory files, making it unavailable for customer purchase. These operational bottlenecks directly hindered the company's objective to \"make a healthy margin\" and maximise the profitability of every unique item on the Online platform.",
+    approach: [
+      "Conducted a comprehensive process redesign of the surplus stock lifecycle — auditing existing inventory workflows to identify bottlenecks and implementing a new, more disciplined scanning and adjustment routine to ensure stock was accurately reflected and ready for sale.",
+    ],
+    debugging: null,
+    designDecisions: [
+      "Transitioned the workflow from a reactive model to a proactive scanning schedule, ensuring stock files were adjusted in real-time to maximize availability during peak demand.",
+    ],
+    result:
+      "Tripled quarterly surplus stock revenue from £50K to £150K, generating over £400K in additional annualized revenue for the business.",
+    tools: [],
+    skills: [
+      "Process Mapping",
+      "Financial Analysis",
+      "Inventory Management Strategy",
+      "Change Management",
+    ],
+  },
+  {
+    id: 4,
     slug: "legacy-to-modern-migration",
     title: "Legacy-to-Modern Platform Migration",
     category: "Dashboards",
@@ -113,7 +144,7 @@ export const PROJECTS = [
     skills: ["Data Migration", "DAX", "Data Validation"],
   },
   {
-    id: 4,
+    id: 5,
     slug: "sql-data-modeling",
     title: "SQL Data Modeling Project",
     category: "SQL",
@@ -150,7 +181,7 @@ export const PROJECTS = [
     ],
   },
   {
-    id: 5,
+    id: 6,
     slug: "process-automation-tool",
     title: "Process Automation Tool",
     category: "Automation",
@@ -178,37 +209,6 @@ export const PROJECTS = [
     ],
     tools: ["Power Automate", "Microsoft Forms", "Power BI"],
     skills: ["Workflow Automation", "Process Design"],
-  },
-  {
-    id: 6,
-    slug: "surplus-stock-recovery",
-    title: "Strategic Redesign of Surplus Stock Recovery Processes",
-    category: "Reports",
-    image:
-      "https://images.unsplash.com/photo-1553413077-190dd305871c?q=80&w=1600&auto=format&fit=crop",
-    tag: "Process · Strategy",
-    description:
-      "Aligning operational workflows with a \"follow the money\" principle to recover value from stock that wasn't moving through traditional channels — tripling quarterly surplus revenue from £50K to £150K.",
-    overview:
-      "Everything at NEXT is underpinned by a clear financial goal: the delivery of long-term, sustainable growth in Earnings Per Share. Achieving this requires healthy margins through efficient product sourcing and disciplined stock management. This project was a strategic initiative within the Online business — a channel that now accounts for a significant portion of total group sales — to ensure that surplus inventory was treated as working capital rather than stagnant assets. The objective was to align operational workflows with the company's \"follow the money\" principle by recovering value from stock that was not moving through traditional channels.",
-    problem:
-      "Prior to this initiative, the management of surplus stock was reactive and inefficient, resulting in stagnant quarterly revenue of approximately £50K. This represented \"trapped capital\" — stock that was physically present but not accurately reflected in the digital inventory files, making it unavailable for customer purchase. These operational bottlenecks directly hindered the company's objective to \"make a healthy margin\" and maximise the profitability of every unique item on the Online platform.",
-    approach: [
-      "Conducted a comprehensive process redesign of the surplus stock lifecycle — auditing existing inventory workflows to identify bottlenecks and implementing a new, more disciplined scanning and adjustment routine to ensure stock was accurately reflected and ready for sale.",
-    ],
-    debugging: null,
-    designDecisions: [
-      "Transitioned the workflow from a reactive model to a proactive scanning schedule, ensuring stock files were adjusted in real-time to maximize availability during peak demand.",
-    ],
-    result:
-      "Tripled quarterly surplus stock revenue from £50K to £150K, generating over £400K in additional annualized revenue for the business.",
-    tools: [],
-    skills: [
-      "Process Mapping",
-      "Financial Analysis",
-      "Inventory Management Strategy",
-      "Change Management",
-    ],
   },
 ];
 
