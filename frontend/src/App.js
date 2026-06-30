@@ -2,6 +2,8 @@ import "@/App.css";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
+import Work from "@/components/Work";
+import Skills from "@/components/Skills";
 import Footer from "@/components/Footer";
 
 function App() {
@@ -14,6 +16,8 @@ function App() {
       <main data-testid="main-content">
         <Hero />
         <About />
+        <Work />
+        <Skills />
       </main>
       <Footer />
     </div>
