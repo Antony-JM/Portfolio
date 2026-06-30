@@ -1,7 +1,14 @@
 import { useMemo, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 
-const CATEGORIES = ["All", "Dashboards", "Machine Learning", "SQL", "Reports"];
+const CATEGORIES = [
+  "All",
+  "Dashboards",
+  "Machine Learning",
+  "SQL",
+  "Reports",
+  "Automation",
+];
 
 const PROJECTS = [
   {
@@ -36,13 +43,13 @@ const PROJECTS = [
   },
   {
     id: 4,
-    title: "Funnel Forensics",
+    title: "Process Automation Tool",
     description:
-      "Conversion funnel audit that uncovered a 17% drop-off, recovered after a 3-week experiment cycle.",
-    category: "Reports",
+      "A lightweight workflow automation tool replacing a manual intake/tracking process with a structured form, automated routing, and a connected dashboard for visibility.",
+    category: "Automation",
     image:
-      "https://images.unsplash.com/photo-1543286386-713bdd548da4?q=80&w=1200&auto=format&fit=crop",
-    tag: "Mixpanel",
+      "https://images.unsplash.com/photo-1581090700227-1e37b190418e?q=80&w=1200&auto=format&fit=crop",
+    tag: "Power Automate · Forms",
   },
   {
     id: 5,
