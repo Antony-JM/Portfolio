@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
-import { ArrowLeft, ArrowUpRight, Bug } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Bug, Sparkles } from "lucide-react";
 import { getProjectBySlug, PROJECTS } from "@/data/projects";
 
 export const ProjectDetail = () => {
@@ -204,6 +204,24 @@ export const ProjectDetail = () => {
                       </li>
                     ))}
                   </ul>
+                </Section>
+              );
+            }
+
+            if (project.result) {
+              sections.push(
+                <Section
+                  key="result"
+                  number={num()}
+                  label="Result"
+                  data-testid="section-result"
+                  accentIcon={
+                    <Sparkles className="w-3.5 h-3.5 text-[#00E5FF]" />
+                  }
+                >
+                  <p className="text-white text-lg md:text-xl leading-relaxed">
+                    {project.result}
+                  </p>
                 </Section>
               );
             }
