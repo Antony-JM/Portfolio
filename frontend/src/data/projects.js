@@ -144,18 +144,39 @@ export const PROJECTS = [
       "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=1600&auto=format&fit=crop",
     tag: "SPSS · Excel",
     description:
-      "A strategic collaboration with Ortharize to analyze travel spending patterns and develop predictive forecasting models for corporate cost-control.",
+      "A collaboration with Ortharize analysing corporate travel spend and building predictive forecasting models for cost-control.",
     overview:
-      "A strategic collaboration with Ortharize to analyze travel spending patterns and develop predictive forecasting models for corporate cost-control.",
-    problem: null,
-    approach: [],
-    debugging: null,
-    designDecisions: [],
-    tools: ["IBM SPSS Statistics", "Excel (DADM)"],
+      "A collaborative effort with Ortharize, a corporate travel agency dedicated to modernizing the travel industry through technology and cost-control strategies. Since corporate travel represents over 30% of total travel and expense spending for large organizations, the primary objective was to analyze complex spending data to help businesses make data-driven decisions and improve program efficiency. Using a mixed-methods research strategy, the project investigated historical trends, identified significant cost drivers, and developed predictive models to forecast future travel expenditures. The research used Multiple Regression and Time-Series Analysis to identify \"Flight Price\" and \"Hotel Fares\" as the most critical factors affecting total costs, and delivered actionable recommendations — real-time data integration and advanced booking strategies — to reduce organizational costs and enhance overall efficiency of corporate travel programs.",
+    problem:
+      "The corporate travel industry has historically struggled with antiquated technology and hefty booking fees, with approximately 78% of travel managers reporting that outdated platforms impede their program's performance. This lack of sophisticated control has forced many companies to use consumer travel sites, which lack the corporate-level data analytics and policy controls necessary to manage significant expenditures — often representing over 30% of an organization's total travel and expense spending.",
+    approach: [
+      "Secondary Research — conducted an extensive literature review and market analysis using academic journals and industry databases like Statista and Mintel to understand global trends and the impact of COVID-19.",
+      "Quantitative Modeling — performed Descriptive Analysis to uncover spending patterns and Multiple Regression Analysis to identify specific cost drivers (such as flight and hotel fares) that impact total travel price.",
+      "Predictive Forecasting — implemented Time-Series Analysis (using exponential smoothing) to project future flight prices and help organizations plan budgets more effectively during peak periods.",
+      "Risk Assessment — developed a proactive risk mitigation plan that categorized potential threats into market, operational, and financial groups to prioritize responses.",
+    ],
+    debugging:
+      "A significant challenge arose when access to primary data from the partner company, Ortharize, was delayed or unavailable. The Pivot — instead of stalling, the team shifted to a robust secondary data strategy: we identified and retrieved a surrogate dataset from Kaggle and combined it with variables drawn from various industry reports. The Result — by cleaning and merging these diverse data sources into a single sample dataset, we were still able to run high-quality predictive models and regression tests, ensuring the project met its objectives on schedule.",
+    designDecisions: [
+      "Variable Selection — for the regression model, specifically chose to focus on independent variables like \"Booking Class,\" \"Destination,\" and \"Miles of Travel\" to see their exact unit impact on the \"Total Price.\"",
+      "Proactive vs. Reactive Risk — advocated for a proactive recovery approach in the conceptual model, identifying risks beforehand to protect employee well-being and firm profit rather than waiting for issues to arise.",
+      "Model Optimization — tested multiple alpha values for the forecasting model, ultimately selecting alpha = 0.45 because it minimized the Mean Absolute Percentage Error (MAPE) to 20.061%, ensuring the highest level of accuracy for future cost projections.",
+    ],
+    tools: [
+      "IBM SPSS Statistics 29.0",
+      "Excel (DADM)",
+      "Microsoft Teams",
+      "Gantt Charts",
+    ],
     skills: [
-      "Quantitative Modeling",
-      "Risk Mitigation",
-      "Stakeholder Management",
+      "Multiple Regression Analysis",
+      "Time-Series Forecasting",
+      "Descriptive Analytics",
+      "Quantitative Data Interpretation",
+      "Market Research",
+      "Risk Mitigation Planning",
+      "Stakeholder Impact Analysis",
+      "Team Leadership (Belbin)",
     ],
   },
   {
