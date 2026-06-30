@@ -26,13 +26,13 @@ const PROJECTS = [
   },
   {
     id: 3,
-    title: "Cohort Studio",
+    title: "SQL Data Modeling Project",
     description:
-      "Retention & LTV cohort explorer built on dbt + Snowflake powering exec narrative for fundraise.",
+      "A from-scratch data modeling project demonstrating the process of taking raw, unstructured source data and building clean, reusable SQL views suitable for reporting and analysis.",
     category: "SQL",
     image:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop",
-    tag: "dbt · Snowflake",
+      "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop",
+    tag: "PostgreSQL · SQL",
   },
   {
     id: 4,
