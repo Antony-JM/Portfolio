@@ -215,9 +215,8 @@ export const PROJECTS = [
 export const CATEGORIES = [
   "All",
   "Dashboards",
-  "Machine Learning",
-  "SQL",
   "Reports",
+  "SQL",
   "Automation",
 ];
 
