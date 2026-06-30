@@ -6,13 +6,13 @@ const CATEGORIES = ["All", "Dashboards", "Machine Learning", "SQL", "Reports"];
 const PROJECTS = [
   {
     id: 1,
-    title: "Revenue Pulse",
+    title: "Healthcare KPI Analytics",
     description:
-      "Real-time revenue dashboard tracking MRR, churn cohorts and CAC payback across 14 markets.",
+      "An interactive dashboard tracking core hospital quality and outcome metrics — 30-day Mortality, Readmissions and HAC — built on public CMS Hospital Compare data, giving a single view to compare hospital performance across states.",
     category: "Dashboards",
     image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop",
-    tag: "Tableau",
+      "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=1200&auto=format&fit=crop",
+    tag: "Tableau · PostgreSQL",
   },
   {
     id: 2,
