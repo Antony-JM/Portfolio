@@ -1,0 +1,23 @@
+{
+  "summary": "Frontend-only smoke test on live preview URL covering Navbar (desktop + mobile), blank Hero section, Footer socials, dark theme, and responsive behavior. All scenarios passed with no console errors.",
+  "tested_scope": ["frontend"],
+  "passed": [
+    "Page loads at REACT_APP_BACKEND_URL with no console errors",
+    "Dark theme applied: app-root background rgb(3,3,3) = #030303",
+    "Navbar visible & sticky with 'AM' logo (data-testid=nav-logo)",
+    "Desktop: 4 nav links (home/about/work/contact) visible; mobile toggle hidden",
+    "Nav link cyan hover color verified (rgb(0,229,255) = #00E5FF)",
+    "Hero section visible, innerText is empty string (no headings/paragraphs/CTAs)",
+    "hero-scroll-cue present (ambient visual)",
+    "Footer copyright '© 2026 AM — All rights reserved.' present",
+    "Three social icons (github/linkedin/twitter) all have target=_blank with correct hrefs",
+    "Mobile (390x800): desktop links hidden, hamburger toggle visible",
+    "Mobile overlay opens (opacity 1) with 4 mobile nav links visible (data-testid suffix -mobile)",
+    "Mobile overlay closes (opacity 0) on second toggle click"
+  ],
+  "failed": [],
+  "action_items": [],
+  "success_rate": {"backend": "N/A (not requested)", "frontend": "100%"},
+  "retest_needed": false,
+  "full_testing_deferred": true
+}
