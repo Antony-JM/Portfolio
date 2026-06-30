@@ -21,7 +21,7 @@ const GROUPS = [
     skills: [
       { name: "SQL", Icon: Database },
       { name: "Python", Icon: Code2 },
-      { name: "R", Icon: Sigma },
+      { name: "SPSS", Icon: Sigma },
       { name: "Excel", Icon: Table2 },
     ],
   },
