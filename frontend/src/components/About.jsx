@@ -11,7 +11,7 @@ const STATS = [
   },
   {
     value: "2",
-    label: "Companies — Oracle Cerner · Next",
+    label: "Companies — Oracle Cerner · Next · TNP India",
     testid: "stat-companies",
   },
 ];
